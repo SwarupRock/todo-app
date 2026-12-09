@@ -5,12 +5,16 @@ class TodoList:
         self.tasks = []
         self.completed = set()
 
-    def add(self, title):
-        """Add a non-empty task title to the list."""
+    @staticmethod
+    def _normalize_title(title):
         cleaned = title.strip()
         if not cleaned:
             raise ValueError("Task title cannot be empty")
-        self.tasks.append(cleaned)
+        return cleaned
+
+    def add(self, title):
+        """Add a non-empty task title to the list."""
+        self.tasks.append(self._normalize_title(title))
 
     def list_tasks(self):
         """Return a shallow copy of saved tasks."""
@@ -18,10 +22,11 @@ class TodoList:
 
     def complete(self, title):
         """Mark an existing task as completed."""
-        if title not in self.tasks:
-            raise ValueError(f"Task not found: {title}")
-        self.completed.add(title)
+        normalized = self._normalize_title(title)
+        if normalized not in self.tasks:
+            raise ValueError(f"Task not found: {normalized}")
+        self.completed.add(normalized)
 
     def is_completed(self, title):
         """Return True if the given task is completed."""
-        return title in self.completed
+        return self._normalize_title(title) in self.completed
