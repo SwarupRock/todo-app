@@ -10,3 +10,7 @@ class TodoList:
         if not cleaned:
             raise ValueError("Task title cannot be empty")
         self.tasks.append(cleaned)
+
+    def list_tasks(self):
+        """Return a shallow copy of saved tasks."""
+        return list(self.tasks)
