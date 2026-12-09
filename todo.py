@@ -32,4 +32,4 @@ class TodoList:
         return self._normalize_title(title) in self.completed
 
 def format_task_count(todo):
-    return f"Total tasks: {len(todo.list_tasks())}"
+    return f"Tasks count: {len(todo.list_tasks())}"
