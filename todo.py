@@ -30,3 +30,6 @@ class TodoList:
     def is_completed(self, title):
         """Return True if the given task is completed."""
         return self._normalize_title(title) in self.completed
+
+def format_task_count(todo):
+    return f"Total tasks: {len(todo.list_tasks())}"
